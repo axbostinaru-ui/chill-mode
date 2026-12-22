@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b08">
+  <title>System Monitor</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#080b08;color:#39e600;
+      font:16px ui-monospace,SFMono-Regular,Consolas,monospace;
+      display:grid;place-items:center;padding:24px}
+    main{width:min(680px,100%);border:1px solid #28501d;border-radius:14px;
+      padding:clamp(22px,5vw,42px);box-shadow:0 0 35px #17300e55}
+    .top{display:flex;justify-content:space-between;gap:12px;
+      border-bottom:1px solid #28501d;padding-bottom:14px;font-size:12px}
+    .online{color:#39e600}
+    h1{text-align:center;font-size:clamp(28px,7vw,46px);margin:38px 0 12px}
+    .sub{text-align:center;color:#aaa;font-size:14px;line-height:1.6}
+    .binary{margin:34px auto;color:#39e600;line-height:1.9;
+      overflow-wrap:anywhere;text-align:center;font-size:clamp(12px,2.5vw,16px)}
+    .reveal{opacity:0;transform:translateY(8px);transition:.6s ease;
+      text-align:center;color:#fff;font-size:clamp(22px,5vw,32px);font-weight:bold}
+    .reveal.show{opacity:1;transform:none}
+    .warning{text-align:center;color:#888;font-size:12px;margin-top:22px}
+    .cursor{display:inline-block;width:9px;height:1em;background:#39e600;
+      vertical-align:middle;animation:blink 1s steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><span>alexroot@life:~#</span><span class="online">● ONLINE</span></div>
+  <h1>👀 TE VĂD!</h1>
+  <p class="sub">Analiză automată a activității utilizatorului...</p>
+  <div class="binary" id="binary">Se inițializează scanarea<span class="cursor"></span></div>
+  <div class="reveal" id="reveal">TE VĂD CUM NU MUNCEȘTI! 😎</div>
+  <div class="warning">[ WARNING ] PRODUCTIVITY NOT DETECTED</div>
+</main>
+<script>
+  const message = "TE VAD CUM NU MUNCESTI!";
+  const binary = [...message].map(c => c.charCodeAt(0).toString(2).padStart(8,"0")).join(" ");
+  document.getElementById("binary").textContent = binary;
+  setTimeout(() => document.getElementById("reveal").classList.add("show"), 3000);
+</script>
+</body>
+</html>
